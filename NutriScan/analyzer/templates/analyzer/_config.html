@@ -1,0 +1,8 @@
+{% load static %}<script>
+  window.NUTRISCAN = {
+    imgBase: "{% static 'analyzer/images/' %}",
+    analysisUrl: "{% url 'analysis' %}",
+    manualEntryUrl: "{% url 'manual-entry' %}",
+    predictUrl: "{% url 'predict' %}"
+  };
+</script>

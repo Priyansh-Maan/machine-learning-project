@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="muted small">${p.date}</div>
         <div><span class="accent">${p.kcal}</span> <span class="muted small">kcal</span></div>
         <div class="muted small">${p.category}</div>
-        <a class="btn btn-ghost btn-sm" href="analysis.html?id=${p.id}">View report</a>
+        <a class="btn btn-ghost btn-sm" href="${window.NUTRISCAN.analysisUrl}?id=${p.id}">View report</a>
       </div>`).join('')
       : '<p class="empty">No products match your filters.</p>';
   }

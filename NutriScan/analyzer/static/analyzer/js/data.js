@@ -1,6 +1,6 @@
 // NutriScan AI – DEMO DATA ONLY (not real products, not model predictions)
 
-const IMG = "images/";   // folder that holds the product pictures
+const IMG = (window.NUTRISCAN && window.NUTRISCAN.imgBase) || "images/";   // folder that holds the product pictures
 
 const DEMO_PRODUCTS = [
   { id: 1,  name: "Classic Tea Biscuits",   brand: "Sample Brand", category: "Biscuits",   img: IMG + "biscuits.png",  date: "28 Nov 2026", barcode: "8901234567890", serving: 25,  price: 10,

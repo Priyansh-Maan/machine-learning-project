@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
     list.innerHTML = items.map(p => `
-      <a class="card" href="analysis.html?id=${p.id}">
+      <a class="card" href="${window.NUTRISCAN.analysisUrl}?id=${p.id}">
         <div class="thumb"><img src="${p.img}" alt=""></div>
         <h3>${p.name}</h3>
         <div class="meta">${p.date}</div>

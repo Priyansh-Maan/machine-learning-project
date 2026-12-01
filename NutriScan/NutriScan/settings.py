@@ -133,3 +133,8 @@ STORAGES = {
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# Trained Decision Tree bundle saved by NutriScan_AI.ipynb
+NUTRISCAN_MODEL_PATH = os.getenv(
+    "NUTRISCAN_MODEL_PATH", str(BASE_DIR.parent / "nutriscan_model.joblib")
+)

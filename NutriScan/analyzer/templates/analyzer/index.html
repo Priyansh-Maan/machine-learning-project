@@ -11,17 +11,17 @@
 
   <!-- Top navigation -->
   <nav class="site-nav">
-    <a href="index.html" class="brand">
+    <a href="{% url 'home' %}" class="brand">
       <span class="rail-logo">N</span>
       NutriScan AI
     </a>
     <ul>
-      <li><a href="index.html" class="active">Home</a></li>
-      <li><a href="dashboard.html">Dashboard</a></li>
-      <li><a href="history.html">History</a></li>
-      <li><a href="about.html">About</a></li>
+      <li><a href="{% url 'home' %}" class="active">Home</a></li>
+      <li><a href="{% url 'dashboard' %}">Dashboard</a></li>
+      <li><a href="{% url 'history' %}">History</a></li>
+      <li><a href="{% url 'about' %}">About</a></li>
     </ul>
-    <a href="scanner.html" class="btn btn-primary">Start Scanning</a>
+    <a href="{% url 'scanner' %}" class="btn btn-primary">Start Scanning</a>
   </nav>
 
   <main class="landing">
@@ -33,8 +33,8 @@
         <h1>Know What’s <span class="accent">Inside</span> Your Food.</h1>
         <p class="lead">Scan smarter. Understand nutrition better. Make informed food choices.</p>
         <div class="row">
-          <a href="scanner.html" class="btn btn-primary">Start Scanning</a>
-          <a href="manual-entry.html" class="btn btn-ghost">Enter Manually</a>
+          <a href="{% url 'scanner' %}" class="btn btn-primary">Start Scanning</a>
+          <a href="{% url 'manual-entry' %}" class="btn btn-ghost">Enter Manually</a>
         </div>
       </div>
 
@@ -118,14 +118,14 @@
     <section class="sage-card cta-band">
       <h2>Ready to look inside?</h2>
       <p class="muted">Start with a scan, or explore the dashboard.</p>
-      <a href="scanner.html" class="btn btn-primary">Start Scanning</a>
+      <a href="{% url 'scanner' %}" class="btn btn-primary">Start Scanning</a>
     </section>
 
   </main>
 
   <footer class="site-footer">
     <span>© <span id="year"></span> NutriScan AI · Academic project</span>
-    <span>Prototype uses demo data. Screening flags are project-defined, not medical advice.</span>
+    <span>Dashboard and history use demo data. Screening flags are project-defined, not medical advice.</span>
   </footer>
 
   <script src="{% static 'analyzer/js/main.js' %}"></script>

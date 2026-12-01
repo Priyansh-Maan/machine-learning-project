@@ -21,7 +21,7 @@
 
 .hero-visual { position: relative; min-height: 420px; display: grid; place-items: center; }
 .hero-visual::before {
-  content: ''; position: absolute; width: 420px; height: 420px; border-radius: 50%;
+  content: ''; position: absolute; width: min(420px, 100%); aspect-ratio: 1; border-radius: 50%;
   background: radial-gradient(circle, rgba(61, 74, 42, 0.8), transparent 70%);
   filter: blur(10px);
 }
@@ -544,3 +544,7 @@ h3 { font-size: 1.1rem; }
 }
 .recent .card { flex: none; }
 [hidden] { display: none !important; }
+/* ===== Category prediction ===== */
+.prediction { border: 1px solid var(--border); border-radius: var(--radius-md); padding: 18px 20px; background: var(--glass); }
+.pred-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 4px 0 12px; }
+.pred-label { color: var(--orange); }

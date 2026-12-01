@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NutriScan AI – Know What’s Inside Your Food</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top navigation -->
+  <nav class="site-nav">
+    <a href="index.html" class="brand">
+      <span class="rail-logo">N</span>
+      NutriScan AI
+    </a>
+    <ul>
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="history.html">History</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <a href="scanner.html" class="btn btn-primary">Start Scanning</a>
+  </nav>
+
+  <main class="landing">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="rise">
+        <p class="hero-eyebrow">Food scanning &amp; nutrition analysis</p>
+        <h1>Know What’s <span class="accent">Inside</span> Your Food.</h1>
+        <p class="lead">Scan smarter. Understand nutrition better. Make informed food choices.</p>
+        <div class="row">
+          <a href="scanner.html" class="btn btn-primary">Start Scanning</a>
+          <a href="manual-entry.html" class="btn btn-ghost">Enter Manually</a>
+        </div>
+      </div>
+
+      <div class="hero-visual rise" aria-hidden="true">
+        <img class="product-tile cereal"  src="images/biscuits.png" alt="">
+        <img class="product-tile snack"   src="images/snacks.png"   alt="">
+        <img class="product-tile drink"   src="images/juice.png"    alt="">
+        <img class="product-tile yoghurt" src="images/dairy.png"    alt="">
+
+        <div class="phone">
+          <div class="viewfinder">
+            <div class="barcode"></div>
+            <div class="scan-line"></div>
+          </div>
+          <div class="result">
+            <div class="row row-between">
+              <span class="small muted">Sample product</span>
+              <span class="badge demo">DEMO</span>
+            </div>
+            <div class="metric-head" style="margin-top:10px">
+              <span class="name">Calories</span>
+              <span class="unit">450 kcal</span>
+            </div>
+            <div class="bar"><span data-width="55"></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature highlights -->
+    <section id="features">
+      <h2 class="section-title">Nutrition, made clear</h2>
+      <p class="section-sub">Everything about a packaged product, laid out in simple visual cards.</p>
+      <div class="grid grid-3">
+        <article class="card feature">
+          <div class="icon">&#9638;</div>
+          <h3>Barcode scanning</h3>
+          <p>Point your camera at a packaged product’s barcode, or type the number in yourself.</p>
+        </article>
+        <article class="card feature">
+          <div class="icon">&#9684;</div>
+          <h3>Visual nutrition cards</h3>
+          <p>Calories, sugar, sodium, fats and more, shown with progress bars and charts.</p>
+        </article>
+        <article class="card feature">
+          <div class="icon">&#9873;</div>
+          <h3>Screening indicators</h3>
+          <p>Simple project-defined flags for sugar, sodium and saturated fat. These are not medical ratings.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section id="how" style="margin-top:72px">
+      <h2 class="section-title">How it works</h2>
+      <p class="section-sub">Three simple steps from barcode to report.</p>
+      <div class="grid grid-3 steps">
+        <div class="panel step">
+          <h3>Scan</h3>
+          <p>Open the scanner and show a packaged product’s barcode to your camera, or enter the number manually.</p>
+        </div>
+        <div class="panel step">
+          <h3>Retrieve</h3>
+          <p>The product’s details and nutrition values are looked up. If something is missing, you can fill it in yourself.</p>
+        </div>
+        <div class="panel step">
+          <h3>Analyse</h3>
+          <p>See a clear nutrition report with cards, bars and screening flags in one place.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to action -->
+    <section class="sage-card cta-band">
+      <h2>Ready to look inside?</h2>
+      <p class="muted">Start with a scan, or explore the dashboard.</p>
+      <a href="scanner.html" class="btn btn-primary">Start Scanning</a>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <span>© <span id="year"></span> NutriScan AI · Academic project</span>
+    <span>Prototype uses demo data. Screening flags are project-defined, not medical advice.</span>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About – NutriScan AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+
+    <nav class="rail" aria-label="Main navigation">
+      <a href="index.html" class="rail-logo" title="Home">N</a>
+      <a href="dashboard.html" title="Dashboard" aria-label="Dashboard">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+      </a>
+      <a href="scanner.html" title="Scanner" aria-label="Scanner">
+        <svg viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 9v6M12 9v6M16 9v6"/></svg>
+      </a>
+      <a href="manual-entry.html" title="Manual entry" aria-label="Manual entry">
+        <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      </a>
+      <a href="history.html" title="History" aria-label="History">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      </a>
+      <a href="about.html" class="active" title="About" aria-label="About">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+      </a>
+    </nav>
+
+    <main class="main">
+      <section class="panel rise">
+        <h1>About NutriScan AI</h1>
+        <p class="muted" style="max-width:640px;margin-top:8px">NutriScan AI is an academic data science project that helps people understand the nutrition of packaged food products through clear visual reports.</p>
+
+        <div class="about-grid">
+          <article class="card">
+            <h3>What it does</h3>
+            <p class="muted small" style="margin-top:6px">Shows a product's calories, macronutrients, fats, sugar, sodium, fibre and minerals using cards, progress bars and charts, with simple screening indicators.</p>
+          </article>
+
+          <article class="card">
+            <h3>Barcode lookup (planned)</h3>
+            <p class="muted small" style="margin-top:6px">The plan is to scan a barcode with the device camera, then look the product up in the Open Food Facts database. Not every product or nutrient exists there, so manual entry is always available.</p>
+          </article>
+
+          <article class="card">
+            <h3>Screening indicators</h3>
+            <p class="muted small" style="margin-top:6px">Flags for high sugar (over 15 g), sodium (over 600 mg) and saturated fat (over 5 g) are thresholds chosen for this project. They are not medical guidelines.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel rise" style="margin-top:24px">
+        <h2>The machine learning component</h2>
+        <p class="muted" style="max-width:700px;margin-top:6px">A Decision Tree Classifier was trained on 852 packaged food products across 13 categories. It predicts a product's <strong>category</strong> from 14 numerical inputs: serving size, calories, carbohydrates, protein, total fat, saturated fat, trans fat, sugar, sodium, fibre, cholesterol, calcium, iron and price.</p>
+
+        <div class="about-grid">
+          <div class="card"><div class="big-stat">66.67%</div><div class="muted small">Test accuracy (80/20 train-test split)</div></div>
+          <div class="card"><div class="big-stat">852</div><div class="muted small">Products in the dataset</div></div>
+          <div class="card"><div class="big-stat">13</div><div class="muted small">Food categories</div></div>
+        </div>
+
+        <p class="muted small" style="margin-top:18px">Most important features reported: Calories (31.02%), Sugar (29.37%) and Carbohydrates (8.25%).</p>
+        <p class="note">Status: the model is trained and saved, but it is not yet connected to this website. Pages here use clearly labelled demo data.</p>
+      </section>
+
+      <section class="panel rise" style="margin-top:24px">
+        <h2>Limitations</h2>
+        <ul class="plain-list">
+          <li>The model predicts food categories only. It does not recognise food from photos and does not decide whether a food is healthy.</li>
+          <li>Accuracy of about two in three means predictions can be wrong, especially between similar categories.</li>
+          <li>Open Food Facts may not contain every product, and some nutrition fields may be missing.</li>
+          <li>Screening flags are simple project rules, not medical advice.</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scanner – NutriScan AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- Sidebar rail -->
+    <nav class="rail" aria-label="Main navigation">
+      <a href="index.html" class="rail-logo" title="Home">N</a>
+      <a href="dashboard.html" title="Dashboard" aria-label="Dashboard">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+      </a>
+      <a href="scanner.html" class="active" title="Scanner" aria-label="Scanner">
+        <svg viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 9v6M12 9v6M16 9v6"/></svg>
+      </a>
+      <a href="manual-entry.html" title="Manual entry" aria-label="Manual entry">
+        <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      </a>
+      <a href="history.html" title="History" aria-label="History">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      </a>
+      <a href="about.html" title="About" aria-label="About">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+      </a>
+    </nav>
+
+    <main class="main">
+      <div class="scan-layout">
+
+        <!-- Scanner panel -->
+        <section class="panel rise">
+          <div class="topbar">
+            <div>
+              <h1>Scan a product</h1>
+              <p class="muted small">Show the barcode inside the frame.</p>
+            </div>
+          </div>
+
+          <div class="viewport">
+            <video id="video" autoplay playsinline muted></video>
+
+            <div class="frame" id="frame">
+              <span class="tl"></span><span class="tr"></span><span class="bl"></span><span class="br"></span>
+              <div class="scan-line"></div>
+            </div>
+
+            <!-- Idle -->
+            <div class="overlay" id="state-idle">
+              <div class="icon-big">&#9638;</div>
+              <h2>Ready to scan</h2>
+              <p>Allow camera access, then hold a packaged product's barcode inside the frame.</p>
+              <button class="btn btn-primary" id="start-camera" type="button">Start camera</button>
+            </div>
+
+            <!-- Camera on: no overlay, only the video -->
+            <div class="overlay" id="state-camera" hidden style="background:none;backdrop-filter:none;pointer-events:none"></div>
+
+            <!-- Loading -->
+            <div class="overlay" id="state-loading" hidden>
+              <div class="spinner" aria-hidden="true"></div>
+              <h2>Looking up product&hellip;</h2>
+              <p>Checking the Open Food Facts database.</p>
+            </div>
+
+            <!-- Not found -->
+            <div class="overlay" id="state-notfound" hidden>
+              <div class="icon-big">&#9888;</div>
+              <h2>Product not found</h2>
+              <p>This barcode isn't in the Open Food Facts database. Some products are missing from public databases, so you can enter the nutrition values yourself.</p>
+              <div class="row" style="justify-content:center">
+                <a class="btn btn-primary" href="manual-entry.html">Enter manually</a>
+                <button class="btn btn-ghost" data-retry type="button">Try again</button>
+              </div>
+            </div>
+
+            <!-- Camera problem / lookup problem -->
+            <div class="overlay" id="state-denied" hidden>
+              <div class="icon-big">&#128683;</div>
+              <h2 id="denied-title">Camera unavailable</h2>
+              <p id="denied-text">Camera access was blocked. Allow it from the lock icon in the address bar, then try again.</p>
+              <div class="row" style="justify-content:center">
+                <button class="btn btn-primary" data-retry type="button">Try again</button>
+                <a class="btn btn-ghost" href="manual-entry.html">Enter manually</a>
+              </div>
+            </div>
+
+            <!-- Found -->
+            <div class="overlay" id="state-found" hidden>
+              <div class="icon-big">&#10003;</div>
+              <h2 id="found-title">Product found</h2>
+              <p id="found-text"></p>
+              <div class="row" style="justify-content:center">
+                <a class="btn btn-primary" href="analysis.html?live=1">View report</a>
+                <button class="btn btn-ghost" data-retry type="button">Scan another</button>
+              </div>
+            </div>
+          </div>
+
+          <p class="muted small camera-note" id="camera-note" hidden>
+            Hold the barcode steady inside the frame. It is read automatically.
+          </p>
+          <div class="scan-actions">
+            <button class="btn btn-ghost" id="stop-camera" type="button" hidden>Stop camera</button>
+          </div>
+
+          <!-- Screen state previews -->
+          <div style="margin-top:22px">
+            <span class="badge demo">DEMO</span>
+            <span class="muted small">Preview each screen state:</span>
+            <div class="demo-toggles">
+              <button class="chip" data-state="idle" type="button">Idle</button>
+              <button class="chip" data-state="loading" type="button">Loading</button>
+              <button class="chip" data-state="notfound" type="button">Not found</button>
+              <button class="chip" data-state="denied" type="button">Permission denied</button>
+              <button class="chip" data-state="found" type="button">Found</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right column -->
+        <aside class="side rise">
+          <div class="panel manual-box">
+            <h2>Enter barcode</h2>
+            <p class="muted small" style="margin:4px 0 14px">Type the number printed under the barcode.</p>
+            <form id="manual-form" novalidate>
+              <div class="input-row">
+                <input id="barcode-input" class="input" type="text" inputmode="numeric" placeholder="e.g. 3017620422003" aria-label="Barcode number" autocomplete="off">
+                <button class="btn btn-primary" type="submit">Scan</button>
+              </div>
+              <div class="field-error" id="barcode-error" role="alert"></div>
+            </form>
+            <button class="chip" id="use-demo" type="button" style="margin-top:6px">Try a real sample barcode</button>
+          </div>
+
+          <div class="panel">
+            <h2 style="margin-bottom:12px">Scanning tips</h2>
+            <ul class="tips">
+              <li>Hold the product steady, about 10 to 20 cm from the camera.</li>
+              <li>Use good lighting and avoid glare on shiny packaging.</li>
+              <li>Keep the whole barcode inside the orange corners.</li>
+              <li>If it won't read, type the digits manually.</li>
+            </ul>
+          </div>
+
+          <div class="sage-card">
+            <h3>Camera permission</h3>
+            <p class="muted small" style="margin-top:6px">Your browser will ask to use the camera. Barcodes are read on your device, and only the barcode number is sent to look up the product. If you blocked the camera, click the lock icon in the address bar and set Camera to Allow.</p>
+          </div>
+        </aside>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Barcode reader (fixed versions), then our own scripts -->
+  <script src="https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js"></script>
+  <script src="https://unpkg.com/@zxing/browser@0.1.5/umd/zxing-browser.min.js"></script>
+  <script src="main.js"></script>
+  <script src="scanner.js"></script>
+</body>
+</html>
